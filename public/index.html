@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Path of Exile 2 Real-Time Live Arbitrage Engine Dashboard">
+  <title>PoE2 Live Arbitrage Engine</title>
+  <!-- Outfit and Inter Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="glow-container">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header Area -->
+    <header class="main-header">
+      <div class="brand">
+        <div class="logo-wrapper">
+          <i data-lucide="shield-check" class="logo-icon animate-pulse"></i>
+        </div>
+        <div>
+          <h1>Aethelgard <span class="accent-text">Live Arbitrage</span></h1>
+          <p class="subtitle">Execution-Aware PoE2 Currency Scanner</p>
+        </div>
+      </div>
+      
+      <div class="actions">
+        <div class="status-indicator">
+          <span class="pulse-indicator"></span>
+          <span id="scan-status-text">Scanner Active (Auto-updating)</span>
+        </div>
+        <button id="manual-trigger-btn" class="btn btn-primary">
+          <i data-lucide="refresh-cw"></i>
+          <span>Scan Cycle</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stats Dashboard Grid -->
+    <section class="stats-grid">
+      <div class="stat-card glass-card">
+        <div class="stat-icon-wrapper blue">
+          <i data-lucide="trending-up"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-label">Verified Trades</span>
+          <h2 id="opp-count" class="stat-val">0</h2>
+        </div>
+      </div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-icon-wrapper gold">
+          <i data-lucide="gem"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-label">Max Est. Profit</span>
+          <h2 id="max-profit" class="stat-val">0.00 <span class="div-unit">div</span></h2>
+        </div>
+      </div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-icon-wrapper purple">
+          <i data-lucide="coins"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-label">Chaos / Divine Rate</span>
+          <h2 id="chaos-rate" class="stat-val">0.00 <span class="div-unit">c</span></h2>
+        </div>
+      </div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-icon-wrapper red">
+          <i data-lucide="shield-alert"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-label">Exalted / Divine Rate</span>
+          <h2 id="exalted-rate" class="stat-val">0.00 <span class="div-unit">ex</span></h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-main glass-card">
+      <div class="table-header-row">
+        <h3>Verified Execution Paths</h3>
+        <div class="filter-controls">
+          <label for="sort-select" class="control-label">Sort By:</label>
+          <select id="sort-select" class="select-input">
+            <option value="score" selected>Execution Score</option>
+            <option value="profit">Net Profit (Divine)</option>
+            <option value="roi">ROI (%)</option>
+            <option value="volume">Volume</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="opportunities-table">
+          <thead>
+            <tr>
+              <th id="col-cycle">Cycle Path</th>
+              <th id="col-profit">Net Profit (Divine)</th>
+              <th id="col-roi">ROI %</th>
+              <th id="col-gold">Required Gold</th>
+              <th id="col-volume">Vol (Impact)</th>
+              <th id="col-stability">Stability / Risk</th>
+              <th id="col-score">Score</th>
+            </tr>
+          </thead>
+          <tbody id="opportunities-body">
+            <!-- Dynamically populated rows -->
+            <tr>
+              <td colspan="7" class="loading-state">
+                <div class="spinner"></div>
+                <p>Simulating execution of real GGG order books...</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <p>System operates exclusively on live listing execution simulation. No aggregated indexes or RelativePrice values used.</p>
+    </footer>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
